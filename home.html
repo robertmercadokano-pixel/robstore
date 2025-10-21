@@ -1,0 +1,153 @@
+<!doctype html>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="home.html">Rob's Bagstore</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-logout" href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+// logout handler: clear local user and sign out firebase if available
+document.addEventListener('DOMContentLoaded', function(){
+  const navLogout = document.getElementById('nav-logout');
+  if (navLogout) {
+    navLogout.addEventListener('click', function(e){
+      e.preventDefault();
+      try { if (window.firebase && firebase.auth) { firebase.auth().signOut().catch(()=>{}); } } catch(e){}
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    });
+  }
+});
+</script>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rob's Bagstore — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container" style="padding-top:40px;">
+    <div class="py-4">
+      <h2>Welcome to Rob's Bagstore</h2>
+      <p class="text-muted">Featured products and categories.</p>
+      <div id="featured" class="row g-3"></div>
+    </div>
+  
+    <!-- RECOMMENDED_SECTION -->
+    <section class="container mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Recommended for You</h3>
+        <a href="products.html" class="small">See All Products →</a>
+      </div>
+      <div class="row">
+
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3 mb-4">
+          <div class="card h-100">
+            <img src="travel.jpg" class="product-img w-100" alt="Nomad Travel Backpack">
+            <div class="card-body d-flex flex-column">
+              <h6 class="product-name">Travel Backpack</h6>
+              <p class="small text-muted mb-2">Backpack Korean Large Capacity Travel Bag with Laptop Compartment.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="price">₱ 2,499</div>
+              </div>
+              <div class="d-flex justify-content-between mt-2">
+                <button class="btn btn-sm btn-outline-primary add-cart" data-id="p1">Add to Cart</button>
+                <button class="btn btn-sm btn-primary buy-now" data-id="p1">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3 mb-4">
+          <div class="card h-100">
+            <img src="slingbag.jpg" class="product-img w-100" alt="City Sling Bag">
+            <div class="card-body d-flex flex-column">
+              <h6 class="product-name">City Sling Bag</h6>
+              <p class="small text-muted mb-2">Compact sling for daily essentials.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="price">₱ 899</div>
+              </div>
+              <div class="d-flex justify-content-between mt-2">
+                <button class="btn btn-sm btn-outline-primary add-cart" data-id="p2">Add to Cart</button>
+                <button class="btn btn-sm btn-primary buy-now" data-id="p2">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3 mb-4">
+          <div class="card h-100">
+            <img src="outdoor.jpg" class="product-img w-100" alt="Outdoor Backpack">
+            <div class="card-body d-flex flex-column">
+              <h6 class="product-name">Outdoor Backpack</h6>
+              <p class="small text-muted mb-2">Outdoor Products Multi Pockets Backpack (Unisex).</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="price">₱ 1,599</div>
+              </div>
+              <div class="d-flex justify-content-between mt-2">
+                <button class="btn btn-sm btn-outline-primary add-cart" data-id="p3">Add to Cart</button>
+                <button class="btn btn-sm btn-primary buy-now" data-id="p3">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3 mb-4">
+          <div class="card h-100">
+            <img src="JanSport.jpg" class="product-img w-100" alt="JanSport Backpack">
+            <div class="card-body d-flex flex-column">
+              <h6 class="product-name">JanSport</h6>
+              <p class="small text-muted mb-2">JANSPORT Back Pack XL 18x13x10 inches School Bag Unisex.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="price">₱ 1,199</div>
+              </div>
+              <div class="d-flex justify-content-between mt-2">
+                <button class="btn btn-sm btn-outline-primary add-cart" data-id="p4">Add to Cart</button>
+                <button class="btn btn-sm btn-primary buy-now" data-id="p4">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center">
+    © <span id="year"></span> Rob's Bagstore
+  </footer>
+
+  <script type="module" src="js/shop.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  // Handle Buy Now button clicks
+  document.querySelectorAll('.buy-now').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const productId = this.getAttribute('data-id');
+      alert('You clicked Buy Now for ' + productId + '! Redirecting to checkout...');
+      // Redirect to checkout page (customize this)
+      window.location.href = 'checkout.html?product=' + productId;
+    });
+  });
+  </script>
+</body>
+</html>
